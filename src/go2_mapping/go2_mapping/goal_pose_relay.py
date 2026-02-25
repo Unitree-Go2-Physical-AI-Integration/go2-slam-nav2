@@ -18,16 +18,55 @@ class GoalPoseRelay(Node):
     def __init__(self):
         super().__init__('goal_pose_relay')
 
-        self._action_client = ActionClient(self, NavigateToPose, 'navigate_to_pose')
-        self._sub = self.create_subscription(PoseStamped, '/goal_pose', self._on_goal, 10)
-        self._last_goal_handle = None
+        self.declare_parameter('goal_topic', '/goal_pose')
+        self.declare_parameter('duplicate_window_sec', 0.75)
 
-        self.get_logger().info('goal_pose_relay started, listening on /goal_pose')
+        self._goal_topic = self.get_parameter('goal_topic').value
+        duplicate_window_sec = float(self.get_parameter('duplicate_window_sec').value)
+        self._duplicate_window_ns = int(max(0.0, duplicate_window_sec) * 1e9)
+
+        self._action_client = ActionClient(self, NavigateToPose, 'navigate_to_pose')
+        self._sub = self.create_subscription(PoseStamped, self._goal_topic, self._on_goal, 10)
+        self._last_goal_handle = None
+        self._last_goal_signature = None
+        self._last_goal_time_ns = None
+
+        self.get_logger().info(
+            f'goal_pose_relay started, listening on {self._goal_topic}'
+        )
+
+    @staticmethod
+    def _goal_signature(msg: PoseStamped):
+        p = msg.pose.position
+        q = msg.pose.orientation
+        return (
+            msg.header.frame_id,
+            round(p.x, 3),
+            round(p.y, 3),
+            round(p.z, 3),
+            round(q.x, 4),
+            round(q.y, 4),
+            round(q.z, 4),
+            round(q.w, 4),
+        )
 
     def _on_goal(self, msg: PoseStamped) -> None:
         if msg.header.frame_id == '':
-            self.get_logger().warn('Ignoring /goal_pose without frame_id')
+            self.get_logger().warn(f'Ignoring {self._goal_topic} without frame_id')
             return
+
+        goal_signature = self._goal_signature(msg)
+        now_ns = self.get_clock().now().nanoseconds
+        if (
+            self._last_goal_signature == goal_signature
+            and self._last_goal_time_ns is not None
+            and (now_ns - self._last_goal_time_ns) < self._duplicate_window_ns
+        ):
+            self.get_logger().warn('Ignoring duplicate goal inside duplicate_window_sec')
+            return
+
+        self._last_goal_signature = goal_signature
+        self._last_goal_time_ns = now_ns
 
         if not self._action_client.wait_for_server(timeout_sec=1.0):
             self.get_logger().warn('navigate_to_pose action server not available yet')
