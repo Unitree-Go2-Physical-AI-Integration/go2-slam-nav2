@@ -1,0 +1,9 @@
+
+# Generated ROS, Python and editor files
+build/
+install/
+log/
+__pycache__/
+*.py[cod]
+.history/
+*.swp

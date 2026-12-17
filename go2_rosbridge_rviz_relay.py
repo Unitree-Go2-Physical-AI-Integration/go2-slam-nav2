@@ -13,6 +13,7 @@ import importlib
 import json
 import logging
 import math
+import os
 import re
 import signal
 import sys
@@ -667,8 +668,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     )
     parser.add_argument(
         "--rosbridge-url",
-        default="ws://10.77.248.104:9090",
-        help="Robot rosbridge websocket URL.",
+        default=os.environ.get("ROSBRIDGE_URL", "ws://192.168.123.18:9090"),
+        help="Robot rosbridge websocket URL (default: $ROSBRIDGE_URL or ws://192.168.123.18:9090).",
     )
     parser.add_argument(
         "--prefix",

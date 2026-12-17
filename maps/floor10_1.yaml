@@ -1,4 +1,4 @@
-image: /home/unitree/SLAM/maps/floor10_1.pgm
+image: floor10_1.pgm
 mode: trinary
 resolution: 0.05
 origin: [-7.37, -11.9, 0]

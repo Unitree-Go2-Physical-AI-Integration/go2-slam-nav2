@@ -2,11 +2,11 @@
 """
 RViz launch file for Go2 navigation visualization.
 
-Usage (absolute path launch):
-  ros2 launch /home/unitree/odom/rviz/go2_navigation_visualization.launch.py
+Usage (from the repository root):
+  ros2 launch rviz/go2_navigation_visualization.launch.py
 
 Usage (custom config):
-  ros2 launch /home/unitree/odom/rviz/go2_navigation_visualization.launch.py \
+  ros2 launch rviz/go2_navigation_visualization.launch.py \
     rviz_config:=/path/to/custom.rviz
 """
 

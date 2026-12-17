@@ -1,0 +1,3 @@
+[submodule "xt16_ws/src/HesaiLidar_ROS_2.0"]
+	path = xt16_ws/src/HesaiLidar_ROS_2.0
+	url = https://github.com/HesaiTechnology/HesaiLidar_ROS_2.0.git
