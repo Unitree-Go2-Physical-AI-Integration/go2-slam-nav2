@@ -183,4 +183,4 @@ Built by Sahas Eashan and Jeewantha Sadaruwan during their Robotics Engineering 
 
 ## License
 
-Third-party code keeps its own license: the Hesai driver in `xt16_ws/src/HesaiLidar_ROS_2.0` (BSD-3-Clause, Hesai Technology) and the robot model in `GO2_URDF/` (Unitree `go2_description` from [unitree_ros](https://github.com/unitreerobotics/unitree_ros), BSD-3-Clause).
+Apache-2.0, see [LICENSE](LICENSE). Third-party code keeps its own license: the Hesai driver in `xt16_ws/src/HesaiLidar_ROS_2.0` (BSD-3-Clause, Hesai Technology) and the robot model in `GO2_URDF/` (Unitree `go2_description` from [unitree_ros](https://github.com/unitreerobotics/unitree_ros), BSD-3-Clause).
