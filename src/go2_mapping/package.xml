@@ -4,8 +4,8 @@
   <name>go2_mapping</name>
   <version>1.0.0</version>
   <description>Go2 Robot SLAM and Mapping Utilities</description>
-  <maintainer email="unitree@todo.todo">Unitree</maintainer>
-  <license>MIT</license>
+  <maintainer email="unitree@todo.todo">Sahas Eashan</maintainer>
+  <license>Apache-2.0</license>
 
   <depend>rclpy</depend>
   <depend>nav_msgs</depend>
