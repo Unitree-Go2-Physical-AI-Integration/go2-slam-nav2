@@ -22,10 +22,10 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='unitree',
+    maintainer='Sahas Eashan',
     maintainer_email='unitree@todo.todo',
     description='Go2 Robot SLAM and Mapping Utilities',
-    license='MIT',
+    license='Apache-2.0',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
